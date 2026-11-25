@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Analysis Results | Text Readability Scorer{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-1">Results Dashboard</h1>
+        <p class="text-muted mb-0">Analysis from {{ result.created_at if result.created_at else "this session" }}</p>
+    </div>
+    <div class="d-flex gap-2 mt-3 mt-md-0">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-primary"><i class="bi bi-plus-circle me-1"></i>New Analysis</a>
+        {% if result.id %}
+        <a href="{{ url_for('download_pdf', analysis_id=result.id) }}" class="btn btn-primary">
+            <i class="bi bi-download me-1"></i>Download PDF
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<section class="card classification-card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between">
+            <div>
+                <p class="text-uppercase text-muted fw-semibold mb-1">Overall classification</p>
+                <span class="badge bg-{{ result.classification.class }} fs-5 px-3 py-2">
+                    {{ result.classification.name }}
+                </span>
+            </div>
+            <p class="mt-3 mt-md-0 mb-0 col-md-7">{{ result.classification.description }}</p>
+        </div>
+        {% set ease = result.scores.flesch_reading_ease %}
+        {% if ease is not none %}
+        <div class="progress mt-4" role="progressbar" aria-label="Flesch Reading Ease">
+            <div class="progress-bar" style="width: {{ ease if ease >= 0 else 0 }}%">{{ ease|round(1) }}</div>
+        </div>
+        {% else %}
+        <p class="text-muted mt-3 mb-0">Flesch Reading Ease: Insufficient text</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="row g-3 mb-4">
+    {% set metrics = [
+        ("Flesch Reading Ease", result.scores.flesch_reading_ease, "Ease of reading; higher is easier.", "bi-book"),
+        ("Flesch-Kincaid Grade", result.scores.flesch_kincaid_grade, "Estimated US school grade level.", "bi-mortarboard"),
+        ("ARI", result.scores.automated_readability_index, "Estimated grade level from characters and words.", "bi-calculator"),
+        ("Gunning Fog", result.scores.gunning_fog, "Estimated years of formal education.", "bi-cloud-fog"),
+        ("SMOG Index", result.scores.smog_index, "Education level; needs enough text.", "bi-bar-chart")
+    ] %}
+    {% for name, value, explanation, icon in metrics %}
+    <div class="col-md-6 col-xl">
+        <div class="card metric-card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h2 class="h6 fw-bold">{{ name }}</h2>
+                    <i class="bi {{ icon }} text-primary"></i>
+                </div>
+                <div class="metric-value">{{ "Insufficient text" if value is none else value }}</div>
+                <p class="small text-muted mb-0">{{ explanation }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+
+<section class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">Text Statistics</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    {% set stats = [
+                        ("Words", result.statistics.word_count, "bi-fonts"),
+                        ("Sentences", result.statistics.sentence_count, "bi-chat-quote"),
+                        ("Characters", result.statistics.character_count, "bi-input-cursor-text"),
+                        ("Syllables", result.statistics.syllable_count, "bi-spellcheck"),
+                        ("Avg. words / sentence", result.statistics.average_words_per_sentence, "bi-list-ul"),
+                        ("Avg. syllables / word", result.statistics.average_syllables_per_word, "bi-type"),
+                        ("Avg. characters / word", result.statistics.average_characters_per_word, "bi-textarea-t")
+                    ] %}
+                    {% for name, value, icon in stats %}
+                    <div class="col-sm-6">
+                        <div class="stat-item">
+                            <i class="bi {{ icon }} text-primary me-2"></i>
+                            <div><strong>{{ value }}</strong><br><span class="text-muted small">{{ name }}</span></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">Writing Improvement Suggestions</div>
+            <div class="card-body">
+                <ul class="suggestion-list mb-0">
+                    {% for suggestion in result.suggestions %}
+                    <li><i class="bi bi-check-circle-fill text-primary me-2"></i>{{ suggestion }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 mb-4">
+    <div class="col-lg-5">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">Flesch Reading Ease</div>
+            <div class="card-body">
+                <canvas id="easeChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">Grade-Level Metrics</div>
+            <div class="card-body">
+                <canvas id="gradeChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card border-0 shadow-sm">
+    <div class="card-header bg-white fw-bold">Analyzed Text</div>
+    <div class="card-body">
+        <p class="text-preview mb-0">{{ result.original_text }}</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+    window.readabilityResult = {{ {
+        "ease": result.scores.flesch_reading_ease,
+        "fk": result.scores.flesch_kincaid_grade,
+        "ari": result.scores.automated_readability_index,
+        "fog": result.scores.gunning_fog,
+        "smog": result.scores.smog_index
+    } | tojson }};
+</script>
+{% endblock %}

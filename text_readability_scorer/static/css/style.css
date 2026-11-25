@@ -1,0 +1,137 @@
+:root {
+    --primary-blue: #145da0;
+    --soft-blue: #edf4fa;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f4f7fb;
+    color: #263238;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar {
+    background: linear-gradient(135deg, #145da0, #0b3c5d) !important;
+}
+
+.hero {
+    background: linear-gradient(135deg, #ffffff, var(--soft-blue));
+    border-radius: 1rem;
+    padding: 2rem;
+}
+
+.hero-icon {
+    font-size: 6rem;
+    color: #b4cfe3;
+}
+
+.text-input {
+    border: 2px solid #dde7ef;
+    border-radius: 0.75rem;
+    resize: vertical;
+    min-height: 220px;
+}
+
+.text-input:focus {
+    border-color: #78aadb;
+    box-shadow: 0 0 0 0.25rem rgba(20, 93, 160, 0.12);
+}
+
+.card {
+    border-radius: 0.85rem;
+}
+
+.metric-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover,
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.metric-value {
+    color: var(--primary-blue);
+    font-size: 1.55rem;
+    font-weight: 700;
+    min-height: 2.4rem;
+}
+
+.classification-card {
+    border-left: 5px solid var(--primary-blue) !important;
+}
+
+.stat-item {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    background: var(--soft-blue);
+    border-radius: 0.65rem;
+    padding: 0.75rem;
+}
+
+.suggestion-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.suggestion-list li {
+    border-bottom: 1px solid #edf1f5;
+    padding: 0.65rem 0;
+}
+
+.suggestion-list li:last-child {
+    border-bottom: 0;
+}
+
+.text-preview {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.history-preview {
+    max-width: 290px;
+}
+
+.about-metrics dt {
+    color: var(--primary-blue);
+    margin-top: 0.75rem;
+}
+
+.about-metrics dd {
+    color: #5a6670;
+}
+
+.technology-list li {
+    padding: 0.35rem 0;
+}
+
+.footer {
+    background: #ffffff;
+}
+
+.btn,
+.nav-link {
+    transition: all 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 1.25rem;
+    }
+
+    .text-input {
+        min-height: 180px;
+    }
+}

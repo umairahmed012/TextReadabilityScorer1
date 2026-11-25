@@ -1,0 +1,70 @@
+"""Basic text processing with NLTK."""
+
+import re
+import nltk
+import textstat
+from nltk import word_tokenize, sent_tokenize
+
+
+def ensure_nltk_resources():
+    """Download small NLTK resources if they are missing."""
+    for resource in ("punkt", "punkt_tab"):
+        try:
+            nltk.data.find(f"tokenizers/{resource}")
+        except LookupError:
+            nltk.download(resource, quiet=True)
+
+
+ensure_nltk_resources()
+
+
+def process_text(text):
+    """Return sentence, word, character, and syllable statistics."""
+    cleaned_text = text.strip()
+
+    if not cleaned_text:
+        return {
+            "word_count": 0,
+            "sentence_count": 0,
+            "character_count": 0,
+            "syllable_count": 0,
+            "average_words_per_sentence": 0,
+            "average_syllables_per_word": 0,
+            "average_characters_per_word": 0,
+        }
+
+    try:
+        sentences = sent_tokenize(cleaned_text)
+    except LookupError:
+        ensure_nltk_resources()
+        sentences = sent_tokenize(cleaned_text)
+
+    try:
+        words = word_tokenize(cleaned_text)
+    except LookupError:
+        ensure_nltk_resources()
+        words = word_tokenize(cleaned_text)
+
+    words = [
+        word for word in words
+        if re.search(r"[A-Za-z0-9]", word)
+    ]
+
+    syllables = sum(textstat.syllable_count(word) for word in words)
+    word_count = len(words)
+    sentence_count = len([s for s in sentences if s.strip()])
+    character_count = sum(len(word) for word in words)
+
+    average_words = word_count / sentence_count if sentence_count else 0
+    average_syllables = syllables / word_count if word_count else 0
+    average_characters = character_count / word_count if word_count else 0
+
+    return {
+        "word_count": word_count,
+        "sentence_count": sentence_count,
+        "character_count": len(cleaned_text),
+        "syllable_count": syllables,
+        "average_words_per_sentence": round(average_words, 2),
+        "average_syllables_per_word": round(average_syllables, 2),
+        "average_characters_per_word": round(average_characters, 2),
+    }

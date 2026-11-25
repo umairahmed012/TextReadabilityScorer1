@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Analyze Text | Text Readability Scorer{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold text-primary">Make every sentence easier to understand.</h1>
+            <p class="lead text-secondary mb-0">
+                Analyze writing with established readability formulas, text statistics, and practical improvement suggestions.
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end d-none d-lg-block">
+            <i class="bi bi-book-half hero-icon"></i>
+        </div>
+    </div>
+</section>
+
+<section class="card shadow-sm border-0">
+    <div class="card-body p-4 p-md-5">
+        <form action="{{ url_for('analyze') }}" method="post" id="analysisForm">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <label for="textInput" class="form-label fw-semibold mb-0">Enter or paste your text</label>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="sampleButton">
+                    <i class="bi bi-lightning me-1"></i>Use sample text
+                </button>
+            </div>
+            <textarea class="form-control text-input" id="textInput" name="text" rows="11"
+                maxlength="2000000" placeholder="Type or paste your text here..."></textarea>
+            <div class="d-flex justify-content-end gap-3 mt-2 text-muted small">
+                <span><strong id="wordCount">0</strong> words</span>
+                <span><strong id="charCount">0</strong> characters</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-search me-2"></i>Analyze Text
+                </button>
+                <button type="button" class="btn btn-outline-secondary px-4" id="clearButton">
+                    <i class="bi bi-x-circle me-2"></i>Clear Text
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

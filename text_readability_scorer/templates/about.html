@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}About | Text Readability Scorer{% endblock %}
+{% block content %}
+<section class="mb-4">
+    <h1 class="h2 text-primary">About Text Readability Scorer</h1>
+    <p class="lead">A practical introduction to measuring how easily an audience can understand written text.</p>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h4">What is this application?</h2>
+                <p>Text Readability Scorer is a Flask and Natural Language Processing web application that analyzes a passage, calculates established readability scores, and suggests evidence-based ways to improve clarity.</p>
+
+                <h2 class="h4 mt-4">What is Natural Language Processing?</h2>
+                <p>Natural Language Processing (NLP) is a field combining linguistics and computer science. NLP systems perform tasks such as splitting text into sentences and words, identifying language patterns, and measuring writing characteristics.</p>
+
+                <h2 class="h4 mt-4">Why is readability important?</h2>
+                <p>Readable writing helps students, professionals, and general audiences understand information quickly and accurately. Readability analysis can support editing, but it cannot replace judgment about purpose, audience, subject knowledge, and accessibility.</p>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-3">Readability Metrics Explained</h2>
+                <dl class="about-metrics">
+                    <dt>Flesch Reading Ease</dt>
+                    <dd>A 0–100 ease score based on sentence length and syllables. Higher values mean easier reading.</dd>
+                    <dt>Flesch-Kincaid Grade Level</dt>
+                    <dd>An estimate of the US school grade level needed to understand the text.</dd>
+                    <dt>Automated Readability Index (ARI)</dt>
+                    <dd>Uses characters per word and words per sentence to estimate a grade level.</dd>
+                    <dt>Gunning Fog Index</dt>
+                    <dd>Estimates years of formal education using sentence length and complex words.</dd>
+                    <dt>SMOG Index</dt>
+                    <dd>Estimates education level using sentence count and polysyllabic words. It is most useful with sufficient text.</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h5">Technologies Used</h2>
+                <ul class="list-unstyled mb-0 technology-list">
+                    <li><i class="bi bi-check2 text-primary me-2"></i>Python and Flask</li>
+                    <li><i class="bi bi-check2 text-primary me-2"></i>NLTK</li>
+                    <li><i class="bi bi-check2 text-primary me-2"></i>Textstat</li>
+                    <li><i class="bi bi-check2 text-primary me-2"></i>SQLite</li>
+                    <li><i class="bi bi-check2 text-primary me-2"></i>Bootstrap 5</li>
+                    <li><i class="bi bi-check2 text-primary me-2"></i>Chart.js</li>
+                    <li><i class="bi bi-check2 text-primary me-2"></i>ReportLab</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h5">Project Purpose</h2>
+                <p class="mb-0">This university NLP project demonstrates backend data processing, database storage, report generation, and responsive web presentation in one complete application.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
