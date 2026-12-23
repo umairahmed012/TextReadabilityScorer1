@@ -22,9 +22,10 @@ from database import (
 )
 from utils.pdf_export import create_pdf_report
 
+import os
 
 app = Flask(__name__)
-app.secret_key = "change-this-secret-key-before-deployment"
+app.secret_key = os.environ.get("SECRET_KEY", "local-development-only")
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
 
 init_db()

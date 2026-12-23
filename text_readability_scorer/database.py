@@ -1,12 +1,16 @@
 """SQLite database operations for analysis history."""
-
+import os
 import sqlite3
 from datetime import datetime
 from pathlib import Path
 
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_PATH = BASE_DIR / "data" / "analysis_history.db"
+
+if os.environ.get("VERCEL") == "1":
+    DATABASE_PATH = Path("/tmp/analysis_history.db")
+else:
+    DATABASE_PATH = BASE_DIR / "data" / "analysis_history.db"
 
 
 def get_connection():
