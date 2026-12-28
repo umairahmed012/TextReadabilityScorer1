@@ -144,3 +144,21 @@ def test_simplify_improves_or_keeps_score(client):
     assert response.status_code == 200
     assert b"AI Simplify" in response.data
     assert b"Before" in response.data and b"After" in response.data
+
+
+def test_language_cefr_heatmap_and_upload(client):
+    import io
+
+    from analyzer import analyze_text
+
+    urdu = analyze_text("Mera naam Ahmed hai aur main Lahore mein rehta hoon. Mujhe parhna bahut pasand hai kyunki kitabein humein nayi baatein sikhati hain.")
+    assert urdu["language"]["code"] == "ur-roman"
+    assert urdu["cefr"]["level"]
+    assert urdu["heatmap"]
+
+    response = client.post(
+        "/upload",
+        data={"document": (io.BytesIO(b"Clear writing helps people understand information quickly. Use short sentences and familiar words every day."), "note.txt")},
+        content_type="multipart/form-data",
+    )
+    assert response.status_code == 302
