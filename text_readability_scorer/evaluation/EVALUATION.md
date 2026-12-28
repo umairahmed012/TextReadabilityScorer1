@@ -1,17 +1,17 @@
 # ReadEase Evaluation
 
-Benchmark: 30 labeled texts (10 easy, 10 medium, 10 hard) in `dataset.csv`.
+Benchmark: 75 labeled texts (25 easy, 25 medium, 25 hard) in `dataset.csv`.
 Prediction rule: Flesch >= 70 = easy, 50-69 = medium, below 50 = hard.
 
-**Accuracy: 25/30 = 83.3%**
+**Accuracy: 63/75 = 84.0%**
 
 ## Confusion matrix (rows = expected, columns = predicted)
 
 |  | easy | medium | hard |
 |---|---|---|---|
-| easy | 10 | 0 | 0 |
-| medium | 5 | 5 | 0 |
-| hard | 0 | 0 | 10 |
+| easy | 25 | 0 | 0 |
+| medium | 5 | 13 | 7 |
+| hard | 0 | 0 | 25 |
 
 ## Per-text results
 
@@ -47,6 +47,51 @@ Prediction rule: Flesch >= 70 = easy, 50-69 = medium, below 50 = hard.
 | 28 | hard | hard | -50.07 |
 | 29 | hard | hard | -118.02 |
 | 30 | hard | hard | -76.34 |
+| 31 | easy | easy | 112.81 |
+| 32 | easy | easy | 105.12 |
+| 33 | easy | easy | 102.05 |
+| 34 | easy | easy | 116.65 |
+| 35 | easy | easy | 98.52 |
+| 36 | easy | easy | 112.97 |
+| 37 | easy | easy | 116.15 |
+| 38 | easy | easy | 105.57 |
+| 39 | easy | easy | 108.85 |
+| 40 | easy | easy | 109.04 |
+| 41 | easy | easy | 102.85 |
+| 42 | easy | easy | 109.1 |
+| 43 | easy | easy | 95.59 |
+| 44 | easy | easy | 109.12 |
+| 45 | easy | easy | 102.05 |
+| 46 | medium | medium | 55.4 |
+| 47 | medium | hard | 37.0 |
+| 48 | medium | medium | 67.76 |
+| 49 | medium | medium | 52.02 |
+| 50 | medium | hard | 48.03 |
+| 51 | medium | medium | 60.71 |
+| 52 | medium | hard | 48.03 |
+| 53 | medium | hard | 47.12 |
+| 54 | medium | hard | 31.01 |
+| 55 | medium | medium | 51.71 |
+| 56 | medium | medium | 59.21 |
+| 57 | medium | hard | 48.64 |
+| 58 | medium | hard | 26.98 |
+| 59 | medium | medium | 50.13 |
+| 60 | medium | medium | 61.08 |
+| 61 | hard | hard | -37.65 |
+| 62 | hard | hard | -66.25 |
+| 63 | hard | hard | -20.73 |
+| 64 | hard | hard | -39.53 |
+| 65 | hard | hard | -48.44 |
+| 66 | hard | hard | -57.34 |
+| 67 | hard | hard | -46.43 |
+| 68 | hard | hard | -105.5 |
+| 69 | hard | hard | -48.14 |
+| 70 | hard | hard | -35.08 |
+| 71 | hard | hard | -43.99 |
+| 72 | hard | hard | -66.25 |
+| 73 | hard | hard | -65.23 |
+| 74 | hard | hard | -65.23 |
+| 75 | hard | hard | -30.63 |
 
 Limitations: the benchmark is small and self-authored, so accuracy is
 indicative rather than definitive; a larger external corpus would

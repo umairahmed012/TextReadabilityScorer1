@@ -1,6 +1,6 @@
 """Evaluate ReadEase difficulty bands on a labeled benchmark dataset.
 
-Dataset: 30 short texts (10 easy, 10 medium, 10 hard) written for this
+Dataset: 75 short texts (25 easy, 25 medium, 25 hard) written for this
 project. A text is predicted "easy" when Flesch Reading Ease >= 70,
 "medium" when 50-69, and "hard" when below 50. Run from the
 text_readability_scorer folder:  python evaluation/evaluate.py
@@ -36,7 +36,7 @@ def main():
     accuracy = correct / len(rows) * 100
     report = [
         "# ReadEase Evaluation", "",
-        f"Benchmark: {len(rows)} labeled texts (10 easy, 10 medium, 10 hard) in `dataset.csv`.",
+        f"Benchmark: {len(rows)} labeled texts (25 easy, 25 medium, 25 hard) in `dataset.csv`.",
         "Prediction rule: Flesch >= 70 = easy, 50-69 = medium, below 50 = hard.", "",
         f"**Accuracy: {correct}/{len(rows)} = {accuracy:.1f}%**", "",
         "## Confusion matrix (rows = expected, columns = predicted)", "",

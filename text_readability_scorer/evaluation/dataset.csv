@@ -29,3 +29,48 @@ id,expected_band,text
 28,hard,"The proliferation of algorithmic decision-making in administrative contexts raises substantive concerns regarding transparency, accountability, procedural fairness, and the potential for systemic bias."
 29,hard,"Socioeconomic stratification perpetuates intergenerational inequality through differential access to educational resources, healthcare infrastructure, and professional networks within contemporary capitalist societies."
 30,hard,"Quantum mechanical phenomena, including superposition and entanglement, fundamentally challenge classical intuitions regarding locality, determinism, and the ontological status of physical observables."
+31,easy,The sun is hot today. We will go to the park. The kids will play ball. Then we will eat ice cream.
+32,easy,My mother cooks rice and dal. The food smells good. We all sit and eat together. I help her wash the plates.
+33,easy,The little bird fell from the tree. Sara picked it up with care. She gave it water and seeds. Soon the bird flew away.
+34,easy,Tom has a new bike. It is blue and fast. He rides it to school. His friends want to try it too.
+35,easy,We read a story in class today. It was about a brave lion. The lion helped the small mouse. We all liked the end.
+36,easy,Please close the door. The wind is cold. Sit near the fire. Drink some hot milk and rest.
+37,easy,The fish swim in the clear pond. They move fast when we come near. I throw some bread for them. They eat it all.
+38,easy,Ana lost her pen at school. She looked in her bag. She looked under the desk. At last she found it in her pocket.
+39,easy,The baby laughs when we sing. She claps her small hands. Her eyes shine with joy. We sing the song again.
+40,easy,It is time to go home. The sky is dark now. Stars shine above the trees. We walk fast on the quiet road.
+41,easy,Ben helps his father in the shop. He puts the boxes on the shelf. He smiles at the people who come. His father is proud of him.
+42,easy,The cake is soft and sweet. We made it at home. It has cream and red fruit on top. Everyone wants one more piece.
+43,easy,Lily plants flowers in spring. She digs the soil with a small tool. She waters them each morning. Soon the garden looks bright and lovely.
+44,easy,The old man walks with a stick. He goes to the mosque each day. Young boys greet him with respect. He smiles and blesses them.
+45,easy,"We went to the zoo last Sunday. We saw lions, bears, and tall giraffes. The monkeys made us laugh. It was a fun day."
+46,medium,"Social media has changed how people share news and opinions. While it connects friends across long distances, it can also spread false information very quickly."
+47,medium,"Before starting a business, research your market carefully. Understand your customers, study your competitors, and prepare a realistic budget for the first year."
+48,medium,The new highway will reduce travel time between the two cities. Construction will take two years and create jobs for local workers and engineers.
+49,medium,"Students who review their notes regularly remember more than those who study only before exams. Short daily revision is more effective than long, rare sessions."
+50,medium,"Climate change is causing hotter summers and unpredictable rainfall. Farmers, cities, and governments must adapt their plans to protect water and food supplies."
+51,medium,"A balanced diet includes proteins, vegetables, fruits, and whole grains. Limiting sugar and fried food can lower the risk of diabetes and heart disease."
+52,medium,"The museum's new exhibition displays photographs from the last century. Visitors can see how the city changed through wars, growth, and modern development."
+53,medium,"Remote work offers flexibility but requires discipline. Clear goals, regular meetings, and a quiet workspace help teams stay productive from home."
+54,medium,Public transport reduces traffic congestion and air pollution. Buses and trains also give affordable travel options to students and low-income workers.
+55,medium,"When buying a smartphone, compare battery life, camera quality, and storage. A higher price does not always mean better value for everyday use."
+56,medium,"The novel explores themes of loss, hope, and forgiveness. Through vivid characters, the author shows how families heal after difficult times."
+57,medium,"Engineers tested the bridge design using computer simulations. They checked wind pressure, earthquake risk, and the weight of heavy vehicles."
+58,medium,Volunteering at a local charity teaches teamwork and empathy. It also helps students gain experience and understand problems in their community.
+59,medium,The software update fixes several security issues and improves speed. Users are advised to install it and restart their devices as soon as possible.
+60,medium,Tourism brings income to mountain villages but can harm nature. Local leaders now promote clean trails and limit plastic waste near rivers.
+61,hard,"The hermeneutics of textual interpretation involve iterative negotiation between authorial intention, historical context, and the reader's pre-understanding of semantic structures."
+62,hard,"Endocrine disruption by synthetic chemicals interferes with hormonal signaling pathways, potentially precipitating reproductive abnormalities and metabolic dysfunction across generations."
+63,hard,The jurisprudence surrounding intellectual property rights reflects tension between incentivizing innovation and preserving public access to knowledge and cultural production.
+64,hard,"Gravitational wave astronomy enables observation of cataclysmic astrophysical events, including binary neutron star mergers and black hole coalescence phenomena."
+65,hard,Psycholinguistic research demonstrates that syntactic processing involves incremental parsing mechanisms constrained by working memory capacity and lexical ambiguity resolution.
+66,hard,The commodification of attention within digital platforms incentivizes engagement-maximizing algorithms that may undermine deliberative democratic discourse and epistemic autonomy.
+67,hard,"Biogeochemical cycles regulate the distribution of essential elements through atmospheric, terrestrial, and aquatic reservoirs via complex microbial mediation."
+68,hard,Constitutional adjudication frequently implicates counter-majoritarian difficulties when unelected judiciaries invalidate democratically enacted legislation on rights-based grounds.
+69,hard,"The phenomenology of consciousness remains philosophically contentious, particularly regarding subjective experience, intentionality, and the explanatory gap between neural processes and qualia."
+70,hard,"Antimicrobial resistance emerges through selective pressures that favor resistant genotypes, complicating therapeutic interventions and threatening global public health infrastructure."
+71,hard,The dialectical relationship between structure and agency constitutes a central problematic within sociological theory concerning social reproduction and transformation.
+72,hard,"Cryptographic protocols rely upon computational hardness assumptions, including integer factorization and discrete logarithm problems, to guarantee confidentiality and authentication."
+73,hard,"Ecosystem resilience depends upon biodiversity, functional redundancy, and adaptive capacity in response to anthropogenic disturbances and climatic perturbations."
+74,hard,"The historiography of colonial administration reveals bureaucratic mechanisms through which imperial authority was legitimized, contested, and eventually dismantled."
+75,hard,"Machine learning generalization depends upon inductive biases, regularization strategies, and distributional assumptions that may fail under covariate shift conditions."
