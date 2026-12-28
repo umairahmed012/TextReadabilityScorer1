@@ -2,32 +2,10 @@
 """Basic text processing with NLTK."""
 
 import re
-from pathlib import Path
 
-import nltk
 import textstat
-from nltk import word_tokenize, sent_tokenize
 
-
-# Use NLTK resources bundled with the project.
-BASE_DIR = Path(__file__).resolve().parent.parent
-NLTK_DATA_DIR = BASE_DIR / "nltk_data"
-
-nltk.data.path.insert(0, str(NLTK_DATA_DIR))
-
-
-def ensure_nltk_resources():
-    """Check that required NLTK resources are available."""
-    for resource in ("punkt", "punkt_tab"):
-        try:
-            nltk.data.find(f"tokenizers/{resource}")
-        except LookupError as error:
-            raise RuntimeError(
-                f"Required NLTK resource '{resource}' is missing."
-            ) from error
-
-
-ensure_nltk_resources()
+from utils.nltk_resources import tokenize_sentences, tokenize_words
 
 
 def process_text(text):
@@ -45,8 +23,8 @@ def process_text(text):
             "average_characters_per_word": 0,
         }
 
-    sentences = sent_tokenize(cleaned_text)
-    words = word_tokenize(cleaned_text)
+    sentences = tokenize_sentences(cleaned_text)
+    words = tokenize_words(cleaned_text)
 
     words = [
         word for word in words

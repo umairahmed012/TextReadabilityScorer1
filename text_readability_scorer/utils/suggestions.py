@@ -1,16 +1,17 @@
 """Rule-based writing improvement suggestions."""
 
 import re
-import nltk
+
+from utils.nltk_resources import tokenize_sentences, tokenize_words
 
 
 def get_suggestions(text, statistics):
     """Generate suggestions only after inspecting the submitted text."""
-    sentences = nltk.sent_tokenize(text)
-    suggestions = []
-
     if not text.strip():
         return ["Enter text before requesting an analysis."]
+
+    sentences = tokenize_sentences(text)
+    suggestions = []
 
     average_words = statistics["average_words_per_sentence"]
     if average_words > 20:
@@ -20,7 +21,7 @@ def get_suggestions(text, statistics):
 
     long_sentences = [
         sentence for sentence in sentences
-        if len([word for word in nltk.word_tokenize(sentence) if re.search(r"[A-Za-z0-9]", word)]) > 30
+        if len([word for word in tokenize_words(sentence) if re.search(r"[A-Za-z0-9]", word)]) > 30
     ]
     if long_sentences:
         suggestions.append(
