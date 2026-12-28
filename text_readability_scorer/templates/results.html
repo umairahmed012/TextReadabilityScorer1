@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Analysis Results | Text Readability Scorer{% endblock %}
+{% block title %}Analysis Results | ReadEase{% endblock %}
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
     <div>
@@ -35,6 +35,17 @@
         {% else %}
         <p class="text-muted mt-3 mb-0">Flesch Reading Ease: Insufficient text</p>
         {% endif %}
+    </div>
+</section>
+
+<section class="card audience-card border-0 shadow-sm mb-4">
+    <div class="card-body p-4 d-flex flex-wrap align-items-center gap-3">
+        <i class="bi {{ result.audience.icon }} audience-icon"></i>
+        <div>
+            <p class="text-uppercase text-muted fw-semibold mb-1">Who can read this?</p>
+            <h2 class="h4 fw-bold mb-1">{{ result.audience.label }}</h2>
+            <p class="mb-0 text-secondary">{{ result.audience.description }}</p>
+        </div>
     </div>
 </section>
 
@@ -127,7 +138,13 @@
 <section class="card border-0 shadow-sm">
     <div class="card-header bg-white fw-bold">Analyzed Text</div>
     <div class="card-body">
-        <p class="text-preview mb-0">{{ result.original_text }}</p>
+        {% if result.difficult_words %}
+        <p class="small text-muted mb-2">Hardest words:
+            {% for item in result.difficult_words %}<span class="difficult-chip">{{ item.word }}{% if item.count > 1 %} ×{{ item.count }}{% endif %}</span> {% endfor %}
+        </p>
+        {% endif %}
+        <p class="small text-muted"><span class="difficult-word px-1">highlighted</span> = difficult word &nbsp; <span class="long-sentence px-1">underlined</span> = long sentence (over 20 words)</p>
+        <div class="text-preview mb-0">{% for sentence in result.highlighted_sentences %}<span class="{% if sentence.long %}long-sentence{% endif %}">{% for part in sentence.parts %}{% if part.difficult %}<mark class="difficult-word">{{ part.text }}</mark>{% else %}{{ part.text }}{% endif %} {% endfor %}</span> {% endfor %}</div>
     </div>
 </section>
 {% endblock %}

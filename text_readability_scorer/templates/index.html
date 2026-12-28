@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Analyze Text | Text Readability Scorer{% endblock %}
+{% block title %}Analyze Text | ReadEase{% endblock %}
 {% block content %}
 <section class="hero mb-4">
     <div class="row align-items-center">
         <div class="col-lg-8">
-            <h1 class="display-5 fw-bold text-primary">Make every sentence easier to understand.</h1>
+            <h1 class="display-5 fw-bold hero-title">Make every sentence easier to understand.</h1>
             <p class="lead text-secondary mb-0">
                 Analyze writing with established readability formulas, text statistics, and practical improvement suggestions.
             </p>
@@ -20,9 +20,12 @@
         <form action="{{ url_for('analyze') }}" method="post" id="analysisForm">
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <label for="textInput" class="form-label fw-semibold mb-0">Enter or paste your text</label>
-                <button type="button" class="btn btn-sm btn-outline-primary" id="sampleButton">
-                    <i class="bi bi-lightning me-1"></i>Use sample text
-                </button>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-primary sample-btn" data-sample="clear"><i class="bi bi-lightning me-1"></i>Clear writing</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary sample-btn" data-sample="news"><i class="bi bi-newspaper me-1"></i>News article</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary sample-btn" data-sample="academic"><i class="bi bi-journal-text me-1"></i>Academic text</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary sample-btn" data-sample="story"><i class="bi bi-book me-1"></i>Children's story</button>
+                </div>
             </div>
             <textarea class="form-control text-input" id="textInput" name="text" rows="11"
                 maxlength="2000000" placeholder="Type or paste your text here..."></textarea>
