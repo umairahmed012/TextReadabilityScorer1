@@ -1,0 +1,76 @@
+import pytest
+
+import app as app_module
+import database
+
+
+SAMPLE_TEXT = (
+    "Clear writing helps people understand information quickly. "
+    "Use short sentences, familiar words, and specific examples. "
+    "Break complicated ideas into smaller sections."
+)
+
+
+@pytest.fixture()
+def client(tmp_path, monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setattr(database, "DATABASE_PATH", tmp_path / "test.db")
+    database.init_db()
+    app_module.app.config.update(TESTING=True)
+    return app_module.app.test_client()
+
+
+def test_full_flow_home_analyze_history_results_pdf(client):
+    assert client.get("/").status_code == 200
+
+    response = client.post("/analyze", data={"text": SAMPLE_TEXT})
+    assert response.status_code == 302
+    assert "/results/" in response.headers["Location"]
+
+    results = client.get(response.headers["Location"])
+    assert results.status_code == 200
+    assert b"Flesch Reading Ease" in results.data
+    assert b"Download PDF" in results.data
+
+    history = client.get("/history")
+    assert history.status_code == 200
+    assert b"1 saved analysis" in history.data
+    assert b"Clear writing helps" in history.data
+
+    analysis_id = response.headers["Location"].rstrip("/").split("/")[-1]
+    pdf = client.get(f"/pdf/{analysis_id}")
+    assert pdf.status_code == 200
+    assert pdf.mimetype == "application/pdf"
+    assert pdf.data.startswith(b"%PDF")
+
+
+def test_analyze_still_shows_scores_when_database_fails(client, monkeypatch):
+    def failing_save(analysis):
+        raise RuntimeError("database unavailable")
+
+    monkeypatch.setattr(app_module, "save_analysis", failing_save)
+
+    response = client.post("/analyze", data={"text": SAMPLE_TEXT})
+    assert response.status_code == 200
+    assert b"Flesch Reading Ease" in response.data
+    assert b"could not be saved to history" in response.data
+    assert b"Download PDF" not in response.data
+
+
+def test_history_degrades_gracefully_when_database_fails(client, monkeypatch):
+    def failing_history():
+        raise RuntimeError("database unavailable")
+
+    monkeypatch.setattr(app_module, "get_all_analyses", failing_history)
+
+    response = client.get("/history")
+    assert response.status_code == 200
+    assert b"History unavailable" in response.data
+
+
+def test_postgres_url_scheme_is_normalized(monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "postgres://user:pass@host/db")
+    assert database._database_url() == "postgresql://user:pass@host/db"
+
+    monkeypatch.delenv("DATABASE_URL")
+    assert database._database_url() is None
