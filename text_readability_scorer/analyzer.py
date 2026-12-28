@@ -7,6 +7,7 @@ from utils.nltk_resources import tokenize_sentences, tokenize_words
 from utils.text_processor import process_text, _fallback_syllable_count
 from utils.readability import calculate_readability
 from utils.suggestions import get_suggestions
+from utils.ml_model import predict_difficulty
 
 
 def classify_flesch(score):
@@ -94,4 +95,5 @@ def analyze_text(text):
         "audience": audience_verdict(scores["flesch_reading_ease"]),
         "difficult_words": difficult_words,
         "highlighted_sentences": highlighted_sentences,
+        "ml_prediction": predict_difficulty(text),
     }

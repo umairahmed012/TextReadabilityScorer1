@@ -21,6 +21,7 @@ from database import (
     clear_all_analyses,
 )
 from utils.pdf_export import create_pdf_report
+from utils.simplifier import simplify_text
 
 import os
 
@@ -104,6 +105,23 @@ def results(analysis_id):
     analysis = analyze_text(record["original_text"])
     result = build_result(analysis, record)
     return render_template("results.html", result=result)
+
+
+@app.route("/simplify", methods=["POST"])
+def simplify():
+    """Simplify submitted text and compare before/after scores."""
+    text = request.form.get("text", "").strip()
+    if not text:
+        flash("Please enter text before simplifying.", "danger")
+        return redirect(url_for("index"))
+    simplified, changes = simplify_text(text)
+    return render_template(
+        "simplify.html",
+        original=analyze_text(text),
+        simplified_text=simplified,
+        simplified=analyze_text(simplified),
+        changes=changes,
+    )
 
 
 @app.route("/history")
