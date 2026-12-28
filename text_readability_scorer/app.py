@@ -25,6 +25,7 @@ from utils.simplifier import simplify_text
 from utils.file_extract import extract_text
 
 import os
+import uuid
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "local-development-only")
@@ -36,6 +37,14 @@ except Exception:
     # The app must still start and analyze text even if the history
     # database is unavailable; history features degrade gracefully.
     app.logger.exception("History database unavailable at startup")
+
+
+def visitor_id():
+    """Stable per-visitor ID so history stays private to each browser."""
+    if "visitor_id" not in session:
+        session["visitor_id"] = uuid.uuid4().hex
+        session.permanent = True
+    return session["visitor_id"]
 
 
 def build_result(analysis, record=None):
@@ -70,7 +79,7 @@ def analyze():
 
     analysis = analyze_text(text)
     try:
-        analysis_id = save_analysis(analysis)
+        analysis_id = save_analysis(analysis, owner_id=visitor_id())
     except Exception:
         # Showing the scores matters more than saving history: never
         # fail the analysis because the database is unavailable. The
@@ -142,7 +151,7 @@ def upload():
         return redirect(url_for("index"))
     analysis = analyze_text(text)
     try:
-        analysis_id = save_analysis(analysis)
+        analysis_id = save_analysis(analysis, owner_id=visitor_id())
     except Exception:
         app.logger.exception("Could not save uploaded analysis")
         return render_template("results.html", result=build_result(analysis))
@@ -150,11 +159,27 @@ def upload():
     return redirect(url_for("results", analysis_id=analysis_id))
 
 
+@app.route("/compare", methods=["GET", "POST"])
+def compare():
+    """Compare readability of two texts side by side."""
+    if request.method == "POST":
+        text_a = request.form.get("text_a", "").strip()
+        text_b = request.form.get("text_b", "").strip()
+        if not text_a or not text_b:
+            flash("Please enter both texts to compare.", "danger")
+            return render_template("compare.html", text_a=text_a, text_b=text_b)
+        return render_template(
+            "compare.html", text_a=text_a, text_b=text_b,
+            result_a=analyze_text(text_a), result_b=analyze_text(text_b),
+        )
+    return render_template("compare.html", text_a="", text_b="")
+
+
 @app.route("/history")
 def history():
     """Display previously saved analyses."""
     try:
-        records = get_all_analyses()
+        records = get_all_analyses(owner_id=visitor_id())
     except Exception:
         app.logger.exception("Could not load analysis history")
         flash(
@@ -169,7 +194,7 @@ def history():
 def delete_history(analysis_id):
     """Delete one history record."""
     try:
-        delete_analysis(analysis_id)
+        delete_analysis(analysis_id, owner_id=visitor_id())
     except Exception:
         app.logger.exception("Could not delete analysis from history")
         flash("That analysis could not be deleted right now.", "warning")
@@ -182,7 +207,7 @@ def delete_history(analysis_id):
 def clear_history():
     """Clear all saved history."""
     try:
-        clear_all_analyses()
+        clear_all_analyses(owner_id=visitor_id())
     except Exception:
         app.logger.exception("Could not clear analysis history")
         flash("History could not be cleared right now.", "warning")

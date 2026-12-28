@@ -10,6 +10,7 @@ from utils.suggestions import get_suggestions
 from utils.ml_model import predict_difficulty
 from utils.language import detect_language, urdu_readability
 from utils.cefr import cefr_level, vocabulary_profile
+from utils.insights import extract_keywords, summarize, tone_and_sentiment
 from utils.text_processor import _fallback_syllable_count as _syllables
 
 
@@ -120,4 +121,7 @@ def analyze_text(text):
         "cefr": cefr_level(scores["flesch_reading_ease"], scores["flesch_kincaid_grade"]),
         "vocabulary": vocabulary_profile(text),
         "heatmap": sentence_heatmap(text),
+        "summary": summarize(text),
+        "keywords": extract_keywords(text),
+        "tone": tone_and_sentiment(text),
     }

@@ -60,10 +60,20 @@ def _create_table(cursor, postgres):
             flesch_reading_ease {score_column},
             flesch_kincaid_grade {score_column},
             readability_classification TEXT NOT NULL,
-            created_at TEXT NOT NULL
+            created_at TEXT NOT NULL,
+            owner_id TEXT
         )
         """
     )
+    # Migration for databases created before private history existed.
+    if postgres:
+        cursor.execute(
+            "ALTER TABLE analyses ADD COLUMN IF NOT EXISTS owner_id TEXT"
+        )
+    else:
+        columns = [row[1] for row in cursor.execute("PRAGMA table_info(analyses)")]
+        if "owner_id" not in columns:
+            cursor.execute("ALTER TABLE analyses ADD COLUMN owner_id TEXT")
 
 
 @contextmanager
@@ -122,7 +132,7 @@ def init_db():
         pass
 
 
-def save_analysis(analysis):
+def save_analysis(analysis, owner_id=None):
     """Save an analysis and return its database ID."""
     values = (
         analysis["original_text"],
@@ -132,6 +142,7 @@ def save_analysis(analysis):
         analysis["scores"].get("flesch_kincaid_grade"),
         analysis["classification"]["name"],
         datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        owner_id,
     )
     with _cursor() as (cursor, placeholder):
         placeholders = ", ".join([placeholder] * len(values))
@@ -145,7 +156,8 @@ def save_analysis(analysis):
                 flesch_reading_ease,
                 flesch_kincaid_grade,
                 readability_classification,
-                created_at
+                created_at,
+                owner_id
             ) VALUES ({placeholders}){returning}
             """,
             values,
@@ -155,11 +167,18 @@ def save_analysis(analysis):
         return cursor.lastrowid
 
 
-def get_all_analyses():
-    """Return all saved analyses, newest first."""
-    with _cursor() as (cursor, _placeholder):
+def get_all_analyses(owner_id=None):
+    """Return saved analyses, newest first, scoped to one visitor."""
+    with _cursor() as (cursor, placeholder):
+        if owner_id is None:
+            cursor.execute(
+                "SELECT * FROM analyses ORDER BY created_at DESC, id DESC"
+            )
+            return [_as_dict(row) for row in cursor.fetchall()]
         cursor.execute(
-            "SELECT * FROM analyses ORDER BY created_at DESC, id DESC"
+            f"SELECT * FROM analyses WHERE owner_id = {placeholder} "
+            "ORDER BY created_at DESC, id DESC",
+            (owner_id,),
         )
         return [_as_dict(row) for row in cursor.fetchall()]
 
@@ -175,16 +194,29 @@ def get_analysis(analysis_id):
         return _as_dict(row) if row else None
 
 
-def delete_analysis(analysis_id):
+def delete_analysis(analysis_id, owner_id=None):
     """Delete one analysis record."""
     with _cursor() as (cursor, placeholder):
-        cursor.execute(
-            f"DELETE FROM analyses WHERE id = {placeholder}",
-            (analysis_id,),
-        )
+        if owner_id is None:
+            cursor.execute(
+                f"DELETE FROM analyses WHERE id = {placeholder}",
+                (analysis_id,),
+            )
+        else:
+            cursor.execute(
+                f"DELETE FROM analyses WHERE id = {placeholder} "
+                f"AND owner_id = {placeholder}",
+                (analysis_id, owner_id),
+            )
 
 
-def clear_all_analyses():
-    """Delete every analysis record."""
-    with _cursor() as (cursor, _placeholder):
-        cursor.execute("DELETE FROM analyses")
+def clear_all_analyses(owner_id=None):
+    """Delete analysis records, scoped to one visitor when given."""
+    with _cursor() as (cursor, placeholder):
+        if owner_id is None:
+            cursor.execute("DELETE FROM analyses")
+        else:
+            cursor.execute(
+                f"DELETE FROM analyses WHERE owner_id = {placeholder}",
+                (owner_id,),
+            )
