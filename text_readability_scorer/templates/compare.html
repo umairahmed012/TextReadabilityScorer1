@@ -33,7 +33,7 @@
         <p class="text-muted small">Flesch Reading Ease · {{ result.classification.name }}</p>
         <ul class="list-unstyled mb-0">
             <li>AI prediction: <strong class="text-capitalize">{{ result.ml_prediction.label }}</strong> ({{ result.ml_prediction.confidence }}%)</li>
-            <li>CEFR level: <strong>{{ result.cefr.level }}</strong> · Audience: {{ result.audience.best_for }}</li>
+            <li>CEFR level: <strong>{{ result.cefr.level }}</strong> · Audience: {{ result.audience.label }}</li>
             <li>{{ result.statistics.word_count }} words · {{ result.statistics.sentence_count }} sentences · {{ result.difficult_words|length }} difficult words</li>
             <li>Tone: {{ result.tone.tone }} · Sentiment: {{ result.tone.sentiment }}</li>
         </ul>
