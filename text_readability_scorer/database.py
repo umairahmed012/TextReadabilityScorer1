@@ -40,6 +40,14 @@ def _database_url():
 
 def _create_table(cursor, postgres):
     """Create the history table if it does not already exist."""
+    if postgres:
+        # Serverless instances can run this at the same moment, and
+        # concurrent CREATE TABLE IF NOT EXISTS statements can still
+        # collide on the SERIAL sequence. A transaction-scoped
+        # advisory lock serializes table creation safely.
+        cursor.execute(
+            "SELECT pg_advisory_xact_lock(hashtext('analyses_table_creation'))"
+        )
     id_column = "SERIAL PRIMARY KEY" if postgres else "INTEGER PRIMARY KEY AUTOINCREMENT"
     score_column = "DOUBLE PRECISION" if postgres else "REAL"
     cursor.execute(
