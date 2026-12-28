@@ -159,6 +159,12 @@ def upload():
     return redirect(url_for("results", analysis_id=analysis_id))
 
 
+@app.route("/pricing")
+def pricing():
+    """Display proposed pricing plans (free during launch)."""
+    return render_template("pricing.html")
+
+
 @app.route("/compare", methods=["GET", "POST"])
 def compare():
     """Compare readability of two texts side by side."""
