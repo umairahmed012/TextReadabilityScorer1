@@ -3,13 +3,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const wordCount = document.getElementById("wordCount");
     const charCount = document.getElementById("charCount");
     const clearButton = document.getElementById("clearButton");
-    const sampleButton = document.getElementById("sampleButton");
+    const sampleButtons = document.querySelectorAll(".sample-btn");
 
-    const sampleText =
-        "Clear writing helps people understand information quickly. " +
-        "Use short sentences, familiar words, and specific examples. " +
-        "Break complicated ideas into smaller sections. This approach makes professional " +
-        "documents easier to read without reducing their meaning.";
+    const samples = {
+        clear: "Clear writing helps people understand information quickly. Use short sentences, familiar words, and specific examples. Break complicated ideas into smaller sections. This approach makes professional documents easier to read without reducing their meaning.",
+        news: "The city council announced on Tuesday that the new public library will open next month, bringing free internet access, study rooms, and community programs to thousands of residents in the northern district. Officials said the project finished ahead of schedule and under budget.",
+        academic: "The implementation of computational linguistic methodologies facilitates the quantitative evaluation of textual complexity, notwithstanding the inherent variability associated with genre-specific lexical distribution and syntactic construction patterns observed across heterogeneous corpora.",
+        story: "Once upon a time, a little cat named Milo lived in a small house near the river. Every morning, Milo ran to the garden to play with the butterflies. One sunny day, he found a shiny red ball under the big tree, and he was very happy."
+    };
 
     function updateCounters() {
         if (!textInput) return;
@@ -32,13 +33,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    if (sampleButton) {
-        sampleButton.addEventListener("click", () => {
-            textInput.value = sampleText;
+    sampleButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            textInput.value = samples[button.dataset.sample] || samples.clear;
             textInput.focus();
             updateCounters();
         });
-    }
+    });
 
     if (window.readabilityResult && typeof Chart === "undefined") {
         ["easeChartFallback", "gradeChartFallback"].forEach(id => {
