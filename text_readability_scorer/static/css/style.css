@@ -147,3 +147,7 @@ main {
 .long-sentence { text-decoration: underline wavy #e76f51 1.5px; text-underline-offset:4px; }
 .difficult-chip { display:inline-block; background:#fff3d6; border:1px solid #f2c14e; color:#7a5200; border-radius:999px; padding:.08rem .55rem; margin:.1rem .05rem; font-weight:600; }
 .metric-card:nth-child(1) .metric-value{color:#145da0}.metric-card:nth-child(2) .metric-value{color:#2a9d8f}.metric-card:nth-child(3) .metric-value{color:#7b5ea7}.metric-card:nth-child(4) .metric-value{color:#e76f51}.metric-card:nth-child(5) .metric-value{color:#c2185b}
+
+.heat-easy{background:#d8f3dc;border-radius:.25rem;padding:0 .15rem}
+.heat-medium{background:#fff3bf;border-radius:.25rem;padding:0 .15rem}
+.heat-hard{background:#ffd6d6;border-radius:.25rem;padding:0 .15rem}
