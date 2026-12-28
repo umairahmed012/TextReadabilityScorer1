@@ -179,6 +179,18 @@
     </div>
 </section>
 
+<section class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-bold"><i class="bi bi-lightbulb me-1"></i>NLP Insights</div>
+    <div class="card-body">
+        <p class="mb-1"><strong>Summary:</strong> {{ result.summary }}</p>
+        <p class="mb-2"><strong>Keywords:</strong>
+            {% for keyword in result.keywords %}<span class="badge text-bg-light border me-1">{{ keyword.word }}</span>{% endfor %}
+        </p>
+        <p class="mb-0"><strong>Tone:</strong> {{ result.tone.tone }} · <strong>Sentiment:</strong> {{ result.tone.sentiment }}
+            <span class="text-muted small">({{ result.tone.positive }} positive, {{ result.tone.negative }} negative words)</span></p>
+    </div>
+</section>
+
 <section class="card border-0 shadow-sm">
     <div class="card-header bg-white fw-bold">Analyzed Text</div>
     <div class="card-body">

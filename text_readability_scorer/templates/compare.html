@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Compare Texts | ReadEase{% endblock %}
+{% block content %}
+<h1 class="h2 mb-1"><i class="bi bi-layout-split text-primary me-2"></i>Compare Two Texts</h1>
+<p class="text-muted mb-4">Paste two versions and see which one is easier to read.</p>
+<form action="{{ url_for('compare') }}" method="post">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <label class="form-label fw-semibold" for="text_a">Text A</label>
+            <textarea class="form-control" id="text_a" name="text_a" rows="8" required>{{ text_a }}</textarea>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label fw-semibold" for="text_b">Text B</label>
+            <textarea class="form-control" id="text_b" name="text_b" rows="8" required>{{ text_b }}</textarea>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-search me-1"></i>Compare readability</button>
+</form>
+
+{% if result_a and result_b %}
+{% set fa = result_a.scores.flesch_reading_ease or 0 %}
+{% set fb = result_b.scores.flesch_reading_ease or 0 %}
+<div class="alert {{ 'alert-success' if fa != fb else 'alert-info' }} mt-4">
+    {% if fa > fb %}<strong>Text A is easier to read</strong> ({{ fa }} vs {{ fb }} Flesch Reading Ease).
+    {% elif fb > fa %}<strong>Text B is easier to read</strong> ({{ fb }} vs {{ fa }} Flesch Reading Ease).
+    {% else %}Both texts have the same Flesch Reading Ease score.{% endif %}
+</div>
+<div class="row g-4">
+    {% for label, result in [('Text A', result_a), ('Text B', result_b)] %}
+    <div class="col-md-6"><div class="card h-100 border-0 shadow-sm"><div class="card-body">
+        <h2 class="h5 fw-bold">{{ label }}</h2>
+        <div class="metric-value">{{ result.scores.flesch_reading_ease if result.scores.flesch_reading_ease is not none else "—" }}</div>
+        <p class="text-muted small">Flesch Reading Ease · {{ result.classification.name }}</p>
+        <ul class="list-unstyled mb-0">
+            <li>AI prediction: <strong class="text-capitalize">{{ result.ml_prediction.label }}</strong> ({{ result.ml_prediction.confidence }}%)</li>
+            <li>CEFR level: <strong>{{ result.cefr.level }}</strong> · Audience: {{ result.audience }}</li>
+            <li>{{ result.statistics.word_count }} words · {{ result.statistics.sentence_count }} sentences · {{ result.statistics.difficult_word_count }} difficult words</li>
+            <li>Tone: {{ result.tone.tone }} · Sentiment: {{ result.tone.sentiment }}</li>
+        </ul>
+    </div></div></div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
