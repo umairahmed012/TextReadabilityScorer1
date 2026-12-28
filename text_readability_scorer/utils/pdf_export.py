@@ -35,7 +35,7 @@ def create_pdf_report(analysis, created_at):
     ))
 
     elements = [
-        Paragraph("Text Readability Scorer", styles["ReportTitle"]),
+        Paragraph("ReadEase", styles["ReportTitle"]),
         Paragraph(f"Analysis date: {created_at}", styles["Normal"]),
         Spacer(1, 12),
         Paragraph("Readability Classification", styles["Heading2"]),

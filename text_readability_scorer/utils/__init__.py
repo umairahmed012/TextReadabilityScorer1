@@ -1,1 +1,1 @@
-"""Utility modules for Text Readability Scorer."""
+"""Utility modules for ReadEase."""
