@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}AI Simplify | ReadEase{% endblock %}
+{% block content %}
+<h1 class="h2 mb-1"><i class="bi bi-stars text-warning me-2"></i>AI Simplify</h1>
+<p class="text-muted mb-4">ReadEase simplified {{ changes }} complex word{{ '' if changes == 1 else 's' }} and split long sentences. No external AI service was used.</p>
+
+<section class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">Before</div>
+            <div class="card-body">
+                <div class="metric-value">{{ original.scores.flesch_reading_ease if original.scores.flesch_reading_ease is not none else "—" }}</div>
+                <p class="text-muted small">Flesch Reading Ease · {{ original.classification.name }} · AI prediction: {{ original.ml_prediction.label }} ({{ original.ml_prediction.confidence }}%)</p>
+                <p class="text-preview mb-0">{{ original.original_text }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm audience-card">
+            <div class="card-header bg-white fw-bold">After ✨</div>
+            <div class="card-body">
+                <div class="metric-value">{{ simplified.scores.flesch_reading_ease if simplified.scores.flesch_reading_ease is not none else "—" }}</div>
+                <p class="text-muted small">Flesch Reading Ease · {{ simplified.classification.name }} · AI prediction: {{ simplified.ml_prediction.label }} ({{ simplified.ml_prediction.confidence }}%)</p>
+                <p class="text-preview mb-0">{{ simplified_text }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="d-flex flex-wrap gap-2">
+    <form action="{{ url_for('analyze') }}" method="post">
+        <input type="hidden" name="text" value="{{ simplified_text }}">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>Analyze simplified text</button>
+    </form>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">New analysis</a>
+</div>
+{% endblock %}

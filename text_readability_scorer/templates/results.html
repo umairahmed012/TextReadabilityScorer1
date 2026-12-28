@@ -49,6 +49,20 @@
     </div>
 </section>
 
+<section class="card border-0 shadow-sm mb-4" style="border-left:5px solid #7b5ea7 !important">
+    <div class="card-body p-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+            <p class="text-uppercase text-muted fw-semibold mb-1"><i class="bi bi-robot me-1"></i>AI Difficulty Prediction</p>
+            <h2 class="h4 fw-bold mb-1 text-capitalize">{{ result.ml_prediction.label }} <span class="text-muted fs-6">({{ result.ml_prediction.confidence }}% confidence)</span></h2>
+            <p class="mb-0 text-secondary small">Predicted by ReadEase's built-in machine-learning model (Naive Bayes, trained on 75 labeled texts, 90.7% cross-validation accuracy). Easy {{ result.ml_prediction.probabilities.easy }}% · Medium {{ result.ml_prediction.probabilities.medium }}% · Hard {{ result.ml_prediction.probabilities.hard }}%</p>
+        </div>
+        <form action="{{ url_for('simplify') }}" method="post">
+            <input type="hidden" name="text" value="{{ result.original_text }}">
+            <button type="submit" class="btn btn-warning fw-semibold"><i class="bi bi-stars me-1"></i>AI Simplify this text</button>
+        </form>
+    </div>
+</section>
+
 <section class="row g-3 mb-4">
     {% set metrics = [
         ("Flesch Reading Ease", result.scores.flesch_reading_ease, "Ease of reading; higher is easier.", "bi-book"),
