@@ -135,3 +135,15 @@ main {
         min-height: 180px;
     }
 }
+
+.hero { background: linear-gradient(135deg,#0b3c5d,#145da0 55%,#2a9d8f); color:#fff; box-shadow:0 12px 30px rgba(11,60,93,.25); }
+.hero .lead { color:#dceefb !important; }
+.hero-title { color:#fff; }
+.hero-icon { color:rgba(255,255,255,.55); }
+.progress-bar { background:linear-gradient(90deg,#2a9d8f,#145da0); transition:width 1s ease; }
+.audience-card { background:linear-gradient(135deg,#eaf6f3,#edf4fa); border-left:5px solid #2a9d8f !important; }
+.audience-icon { font-size:2.6rem; color:#2a9d8f; }
+.difficult-word { background:#ffe3a3; border-radius:.25rem; padding:0 .12rem; }
+.long-sentence { text-decoration: underline wavy #e76f51 1.5px; text-underline-offset:4px; }
+.difficult-chip { display:inline-block; background:#fff3d6; border:1px solid #f2c14e; color:#7a5200; border-radius:999px; padding:.08rem .55rem; margin:.1rem .05rem; font-weight:600; }
+.metric-card:nth-child(1) .metric-value{color:#145da0}.metric-card:nth-child(2) .metric-value{color:#2a9d8f}.metric-card:nth-child(3) .metric-value{color:#7b5ea7}.metric-card:nth-child(4) .metric-value{color:#e76f51}.metric-card:nth-child(5) .metric-value{color:#c2185b}
