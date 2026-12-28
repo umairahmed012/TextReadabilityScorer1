@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
         clear: "Clear writing helps people understand information quickly. Use short sentences, familiar words, and specific examples. Break complicated ideas into smaller sections. This approach makes professional documents easier to read without reducing their meaning.",
         news: "The city council announced on Tuesday that the new public library will open next month, bringing free internet access, study rooms, and community programs to thousands of residents in the northern district. Officials said the project finished ahead of schedule and under budget.",
         academic: "The implementation of computational linguistic methodologies facilitates the quantitative evaluation of textual complexity, notwithstanding the inherent variability associated with genre-specific lexical distribution and syntactic construction patterns observed across heterogeneous corpora.",
+        urdu: "Mera naam Ahmed hai aur main Lahore mein rehta hoon. Mujhe parhna bahut pasand hai kyunki kitabein humein nayi baatein sikhati hain. Har roz main school jata hoon aur apne doston ke saath khelta hoon.",
         story: "Once upon a time, a little cat named Milo lived in a small house near the river. Every morning, Milo ran to the garden to play with the butterflies. One sunny day, he found a shiny red ball under the big tree, and he was very happy."
     };
 
@@ -40,6 +41,28 @@ document.addEventListener("DOMContentLoaded", () => {
             updateCounters();
         });
     });
+
+    const readAloudButton = document.getElementById("readAloudButton");
+    if (readAloudButton && "speechSynthesis" in window) {
+        readAloudButton.addEventListener("click", () => {
+            const el = document.getElementById("heatmapText");
+            if (!el) return;
+            speechSynthesis.cancel();
+            speechSynthesis.speak(new SpeechSynthesisUtterance(el.innerText));
+        });
+    }
+
+    if (window.historyTrend && typeof Chart !== "undefined") {
+        new Chart(document.getElementById("trendChart"), {
+            type: "line",
+            data: { labels: window.historyTrend.map((_, i) => "#" + (i + 1)),
+                datasets: [{ label: "Flesch Reading Ease", data: window.historyTrend,
+                    borderColor: "#145da0", backgroundColor: "rgba(20,93,160,.15)",
+                    fill: true, tension: .3 }] },
+            options: { responsive: true, maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true } } }
+        });
+    }
 
     if (window.readabilityResult && typeof Chart === "undefined") {
         ["easeChartFallback", "gradeChartFallback"].forEach(id => {
