@@ -185,3 +185,10 @@ def test_insights_compare_and_private_history(client):
         sess["visitor_id"] = "someone-else"
     history = client.get("/history")
     assert b"ReadEase helps students" not in history.data
+
+
+def test_pricing_page(client):
+    response = client.get("/pricing")
+    assert response.status_code == 200
+    assert b"Student Pro" in response.data
+    assert b"499" in response.data
