@@ -108,7 +108,8 @@
         <div class="card h-100 border-0 shadow-sm">
             <div class="card-header bg-white fw-bold">Flesch Reading Ease</div>
             <div class="card-body">
-                <canvas id="easeChart" height="220"></canvas>
+                <div style="position:relative;height:260px"><canvas id="easeChart"></canvas></div>
+                <p class="text-muted small mb-0 mt-2" id="easeChartFallback" hidden>Chart unavailable in this browser; the score is shown above.</p>
             </div>
         </div>
     </div>
@@ -116,7 +117,8 @@
         <div class="card h-100 border-0 shadow-sm">
             <div class="card-header bg-white fw-bold">Grade-Level Metrics</div>
             <div class="card-body">
-                <canvas id="gradeChart" height="220"></canvas>
+                <div style="position:relative;height:260px"><canvas id="gradeChart"></canvas></div>
+                <p class="text-muted small mb-0 mt-2" id="gradeChartFallback" hidden>Chart unavailable in this browser; the scores are shown above.</p>
             </div>
         </div>
     </div>
@@ -131,7 +133,7 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
 <script>
     window.readabilityResult = {{ {
         "ease": result.scores.flesch_reading_ease,
