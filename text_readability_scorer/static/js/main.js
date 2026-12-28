@@ -40,6 +40,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    if (window.readabilityResult && typeof Chart === "undefined") {
+        ["easeChartFallback", "gradeChartFallback"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.hidden = false;
+        });
+    }
+
     if (window.readabilityResult && typeof Chart !== "undefined") {
         const result = window.readabilityResult;
 
@@ -58,6 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
                     legend: { position: "bottom" },
                     tooltip: {
@@ -85,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 scales: {
                     y: {
                         beginAtZero: true,
