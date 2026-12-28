@@ -162,3 +162,26 @@ def test_language_cefr_heatmap_and_upload(client):
         content_type="multipart/form-data",
     )
     assert response.status_code == 302
+
+
+def test_insights_compare_and_private_history(client):
+    text = (
+        "ReadEase helps students write clearly. Clear writing improves learning "
+        "and confidence. Teachers love tools that make feedback easy and fast."
+    )
+    from analyzer import analyze_text
+
+    result = analyze_text(text)
+    assert result["summary"]
+    assert result["keywords"]
+    assert result["tone"]["sentiment"] in {"Positive", "Neutral", "Negative"}
+
+    response = client.post("/compare", data={"text_a": text, "text_b": "The implementation of computational methodologies facilitates quantitative evaluation."})
+    assert response.status_code == 200
+    assert b"easier to read" in response.data
+
+    client.post("/analyze", data={"text": text})
+    with client.session_transaction() as sess:
+        sess["visitor_id"] = "someone-else"
+    history = client.get("/history")
+    assert b"ReadEase helps students" not in history.data
