@@ -8,6 +8,31 @@ import textstat
 from utils.nltk_resources import tokenize_sentences, tokenize_words
 
 
+def _fallback_syllable_count(word):
+    """Estimate syllables by counting vowel groups.
+
+    Used only if Textstat cannot count syllables at all (for example
+    its pronunciation dictionary is unavailable), so analysis still
+    returns statistics instead of crashing.
+    """
+    cleaned = re.sub(r"[^a-z]", "", word.lower())
+    if not cleaned:
+        return 0
+    groups = re.findall(r"[aeiouy]+", cleaned)
+    count = len(groups)
+    if cleaned.endswith("e") and count > 1:
+        count -= 1
+    return max(count, 1)
+
+
+def count_syllables(words):
+    """Count syllables with Textstat, falling back if it fails."""
+    try:
+        return sum(textstat.syllable_count(word) for word in words)
+    except Exception:
+        return sum(_fallback_syllable_count(word) for word in words)
+
+
 def process_text(text):
     """Return sentence, word, character, and syllable statistics."""
     cleaned_text = text.strip()
@@ -31,7 +56,7 @@ def process_text(text):
         if re.search(r"[A-Za-z0-9]", word)
     ]
 
-    syllables = sum(textstat.syllable_count(word) for word in words)
+    syllables = count_syllables(words)
     word_count = len(words)
     sentence_count = len([s for s in sentences if s.strip()])
     character_count = sum(len(word) for word in words)

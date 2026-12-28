@@ -2,6 +2,11 @@
 
 import textstat
 
+# Importing this sets up the bundled NLTK data (including cmudict)
+# before Textstat tries to use it, so metrics work on read-only
+# serverless filesystems where downloads are impossible.
+from utils import nltk_resources  # noqa: F401
+
 
 def safe_metric(function, *args, minimum_words=5):
     """Call a Textstat metric only when enough text is available."""
@@ -17,7 +22,10 @@ def safe_metric(function, *args, minimum_words=5):
         if value != value:
             return None
         return value
-    except (ZeroDivisionError, OverflowError, ValueError, TypeError):
+    except Exception:
+        # A metric that cannot be computed (missing dictionary data,
+        # read-only filesystem, degenerate input, ...) is reported as
+        # unavailable instead of crashing the whole analysis.
         return None
 
 

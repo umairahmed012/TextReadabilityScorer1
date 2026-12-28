@@ -1,11 +1,12 @@
 """Shared NLTK setup so every module tokenizes the same way.
 
-The punkt tokenizer data is bundled with the project in nltk_data/.
-This module puts that folder on NLTK's search path as soon as it is
-imported, so tokenization works no matter which module is imported
-first. If the bundled data is ever missing (for example a deployment
-that did not include it), simple regex tokenizers are used instead of
-crashing the analysis.
+The punkt tokenizer data and the cmudict pronunciation dictionary
+(used by Textstat for syllable counting) are bundled with the
+project in nltk_data/. This module puts that folder on NLTK's search
+path as soon as it is imported, so tokenization works no matter
+which module is imported first. If the bundled data is ever missing
+(for example a deployment that did not include it), simple regex
+tokenizers are used instead of crashing the analysis.
 """
 
 import re
@@ -19,6 +20,31 @@ NLTK_DATA_DIR = BASE_DIR / "nltk_data"
 
 if str(NLTK_DATA_DIR) not in nltk.data.path:
     nltk.data.path.insert(0, str(NLTK_DATA_DIR))
+
+
+def _bundled_cmudict_available():
+    try:
+        nltk.data.find("corpora/cmudict.zip")
+        return True
+    except LookupError:
+        return False
+
+
+if _bundled_cmudict_available():
+    # Textstat calls nltk.download("cmudict") unconditionally before
+    # reading the dictionary. On serverless hosts such as Vercel the
+    # home directory is read-only, so that download crashes with an
+    # OSError even though cmudict is already bundled with the app.
+    # Treat a request for the bundled dictionary as already done;
+    # every other download behaves normally.
+    _original_download = nltk.download
+
+    def _download(info_or_id=None, *args, **kwargs):
+        if info_or_id == "cmudict":
+            return True
+        return _original_download(info_or_id, *args, **kwargs)
+
+    nltk.download = _download
 
 
 def ensure_nltk_resources():
