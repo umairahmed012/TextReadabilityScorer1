@@ -54,7 +54,7 @@
         <div>
             <p class="text-uppercase text-muted fw-semibold mb-1"><i class="bi bi-robot me-1"></i>AI Difficulty Prediction</p>
             <h2 class="h4 fw-bold mb-1 text-capitalize">{{ result.ml_prediction.label }} <span class="text-muted fs-6">({{ result.ml_prediction.confidence }}% confidence)</span></h2>
-            <p class="mb-0 text-secondary small">Predicted by ReadEase's built-in machine-learning model (Naive Bayes, trained on 75 labeled texts, 90.7% cross-validation accuracy). Easy {{ result.ml_prediction.probabilities.easy }}% · Medium {{ result.ml_prediction.probabilities.medium }}% · Hard {{ result.ml_prediction.probabilities.hard }}%</p>
+            <p class="mb-0 text-secondary small">Predicted by ReadEase's built-in machine-learning model (Naive Bayes, trained on 300 labeled texts). Easy {{ result.ml_prediction.probabilities.easy }}% · Medium {{ result.ml_prediction.probabilities.medium }}% · Hard {{ result.ml_prediction.probabilities.hard }}%</p>
         </div>
         <form action="{{ url_for('simplify') }}" method="post">
             <input type="hidden" name="text" value="{{ result.original_text }}">
@@ -146,6 +146,36 @@
                 <p class="text-muted small mb-0 mt-2" id="gradeChartFallback" hidden>Chart unavailable in this browser; the scores are shown above.</p>
             </div>
         </div>
+    </div>
+</section>
+
+<section class="row g-4 mb-4">
+    <div class="col-md-4"><div class="card h-100 border-0 shadow-sm"><div class="card-body">
+        <p class="text-uppercase text-muted fw-semibold mb-1"><i class="bi bi-translate me-1"></i>Language</p>
+        <h2 class="h4 fw-bold">{{ result.language.name }}</h2>
+        {% if result.language.code != 'en' %}<p class="mb-0">Urdu readability: <strong>{{ result.urdu.score }}/100</strong> · {{ result.urdu.label }}</p>
+        <p class="small text-muted mb-0">English formulas do not apply to Urdu, so this uses sentence and word length.</p>{% endif %}
+    </div></div></div>
+    <div class="col-md-4"><div class="card h-100 border-0 shadow-sm"><div class="card-body">
+        <p class="text-uppercase text-muted fw-semibold mb-1"><i class="bi bi-bar-chart-steps me-1"></i>CEFR Level</p>
+        <h2 class="h4 fw-bold">{{ result.cefr.level }}</h2>
+        <p class="mb-0 text-secondary">{{ result.cefr.description }}</p>
+    </div></div></div>
+    <div class="col-md-4"><div class="card h-100 border-0 shadow-sm"><div class="card-body">
+        <p class="text-uppercase text-muted fw-semibold mb-1"><i class="bi bi-journal-bookmark me-1"></i>Vocabulary Profile</p>
+        <p class="mb-1">Common <strong>{{ result.vocabulary.common }}%</strong> · Intermediate <strong>{{ result.vocabulary.intermediate }}%</strong> · Advanced <strong>{{ result.vocabulary.advanced }}%</strong></p>
+        <p class="small text-muted mb-0">{{ result.vocabulary.unique_words }} unique words · lexical diversity {{ result.vocabulary.lexical_diversity }}</p>
+    </div></div></div>
+</section>
+
+<section class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+        <span>Sentence Heatmap</span>
+        <button type="button" class="btn btn-sm btn-outline-primary" id="readAloudButton"><i class="bi bi-volume-up me-1"></i>Read aloud</button>
+    </div>
+    <div class="card-body">
+        <p class="small text-muted"><span class="heat-easy px-1">green</span> easy · <span class="heat-medium px-1">yellow</span> medium · <span class="heat-hard px-1">red</span> hard</p>
+        <p class="text-preview mb-0" id="heatmapText">{% for item in result.heatmap %}<span class="heat-{{ item.level }}" title="Score {{ item.score }} · {{ item.words }} words">{{ item.text }}</span> {% endfor %}</p>
     </div>
 </section>
 
