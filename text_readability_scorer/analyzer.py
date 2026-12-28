@@ -8,6 +8,9 @@ from utils.text_processor import process_text, _fallback_syllable_count
 from utils.readability import calculate_readability
 from utils.suggestions import get_suggestions
 from utils.ml_model import predict_difficulty
+from utils.language import detect_language, urdu_readability
+from utils.cefr import cefr_level, vocabulary_profile
+from utils.text_processor import _fallback_syllable_count as _syllables
 
 
 def classify_flesch(score):
@@ -78,6 +81,22 @@ def highlight_text(text):
     return sentences, top
 
 
+def sentence_heatmap(text):
+    """Score each sentence green/yellow/red by estimated difficulty."""
+    heatmap = []
+    for sentence in tokenize_sentences(text.strip()):
+        words = [w for w in tokenize_words(sentence) if re.search(r"[A-Za-z0-9\u0600-\u06ff]", w)]
+        if not words:
+            continue
+        syllables = sum(_syllables(w) for w in words)
+        # Per-sentence Flesch-style estimate (sentence length + syllables).
+        score = 206.835 - 1.015 * len(words) - 84.6 * (syllables / len(words))
+        level = "easy" if score >= 60 else "medium" if score >= 35 else "hard"
+        heatmap.append({"text": sentence.strip(), "level": level,
+                        "score": round(score, 1), "words": len(words)})
+    return heatmap
+
+
 def analyze_text(text):
     """Analyze text and return a complete result dictionary."""
     statistics = process_text(text)
@@ -96,4 +115,9 @@ def analyze_text(text):
         "difficult_words": difficult_words,
         "highlighted_sentences": highlighted_sentences,
         "ml_prediction": predict_difficulty(text),
+        "language": detect_language(text),
+        "urdu": urdu_readability(text, statistics),
+        "cefr": cefr_level(scores["flesch_reading_ease"], scores["flesch_kincaid_grade"]),
+        "vocabulary": vocabulary_profile(text),
+        "heatmap": sentence_heatmap(text),
     }

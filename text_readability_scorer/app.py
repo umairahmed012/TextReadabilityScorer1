@@ -22,6 +22,7 @@ from database import (
 )
 from utils.pdf_export import create_pdf_report
 from utils.simplifier import simplify_text
+from utils.file_extract import extract_text
 
 import os
 
@@ -122,6 +123,31 @@ def simplify():
         simplified=analyze_text(simplified),
         changes=changes,
     )
+
+
+@app.route("/upload", methods=["POST"])
+def upload():
+    """Analyze text extracted from an uploaded TXT/PDF/DOCX file."""
+    uploaded = request.files.get("document")
+    if not uploaded or not uploaded.filename:
+        flash("Please choose a .txt, .pdf, or .docx file to upload.", "danger")
+        return redirect(url_for("index"))
+    try:
+        text = extract_text(uploaded.filename, uploaded.read())
+    except Exception as error:
+        flash(f"Could not read that file: {error}", "danger")
+        return redirect(url_for("index"))
+    if len(text) < 3:
+        flash("No readable text was found in that file.", "warning")
+        return redirect(url_for("index"))
+    analysis = analyze_text(text)
+    try:
+        analysis_id = save_analysis(analysis)
+    except Exception:
+        app.logger.exception("Could not save uploaded analysis")
+        return render_template("results.html", result=build_result(analysis))
+    flash(f"Analyzed uploaded file: {uploaded.filename}", "success")
+    return redirect(url_for("results", analysis_id=analysis_id))
 
 
 @app.route("/history")
