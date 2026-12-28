@@ -74,3 +74,25 @@ def test_postgres_url_scheme_is_normalized(monkeypatch):
 
     monkeypatch.delenv("DATABASE_URL")
     assert database._database_url() is None
+
+
+def test_bundled_cmudict_needs_no_download():
+    # Textstat calls nltk.download("cmudict") before counting
+    # syllables; with the dictionary bundled this must be a no-op
+    # so analysis works on read-only serverless filesystems.
+    import nltk
+
+    from utils import nltk_resources
+
+    assert nltk_resources._bundled_cmudict_available()
+    assert nltk.download("cmudict", quiet=True) is True
+
+
+def test_syllable_count_falls_back_if_textstat_fails(monkeypatch):
+    from utils import text_processor
+
+    def failing_count(word):
+        raise OSError("read-only file system")
+
+    monkeypatch.setattr(text_processor.textstat, "syllable_count", failing_count)
+    assert text_processor.count_syllables(["clear", "writing", "helps"]) >= 3
