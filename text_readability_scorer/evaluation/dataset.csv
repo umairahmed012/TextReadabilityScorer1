@@ -1,0 +1,31 @@
+id,expected_band,text
+1,easy,The cat sat on the mat. It was a warm day. The cat saw a bird in the tree. The bird sang a sweet song. The cat was happy and went to sleep.
+2,easy,"Ali goes to school every day. He likes his teacher. He plays with his friends at lunch. After school, he does his homework and reads a story book."
+3,easy,Drink water every day. Eat fresh fruit and vegetables. Walk for thirty minutes. Sleep early at night. These simple habits keep your body strong and healthy.
+4,easy,The bus stopped near my house. I got on and found a seat. The driver smiled and said hello. We reached the market in ten minutes.
+5,easy,"To make tea, boil some water. Put tea leaves in a cup. Pour the hot water over the leaves. Wait for two minutes. Add milk and sugar if you like."
+6,easy,My dog is small and brown. He loves to run in the park. He brings the ball back to me. At night he sleeps near my bed.
+7,easy,It rained all morning. The streets were wet and quiet. Children wore bright coats and boots. By noon the sun came out again.
+8,easy,Sara bought a red bag from the shop. It was not very costly. She put her books and pens in it. She felt proud when she went to school.
+9,easy,The train was late today. People waited on the platform. A man read a newspaper. A girl ate an apple. At last the train arrived.
+10,easy,"Plant a seed in soft soil. Give it water every day. Keep it in the sunlight. In a few weeks, a small green plant will grow."
+11,medium,"The city council shared good news on Tuesday. A new public library will open next month. It will offer free internet, quiet study rooms, and evening classes for everyone."
+12,medium,Regular exercise is good for your heart and muscles. It also helps reduce stress. Experts suggest thirty minutes of activity on most days.
+13,medium,Start your essay with a clear introduction. State your main idea early. Then write one main point in each paragraph and support it with examples.
+14,medium,The company earned higher profits this quarter. Online sales were strong and costs were lower. Managers still warned that fuel prices may hurt future growth.
+15,medium,"Plants make their own food through photosynthesis. They use sunlight, water, and air. This process releases oxygen and helps the plant grow."
+16,medium,Visitors to the old town can walk through narrow streets. They can see historic buildings and busy markets. Local guides share stories about the area.
+17,medium,Good communication helps teams work better. Listen carefully to others. Ask clear questions and confirm tasks and deadlines before you begin.
+18,medium,The committee studied the proposal in detail. Members suggested a smaller budget and more time. They also asked for monthly progress reports.
+19,medium,Learning a new language takes time and practice. Listen to native speakers every day. Read short stories and speak often to build fluency.
+20,medium,"Farmers depend on rain for their crops. When rain is late, water becomes scarce. They must save stored water and plant stronger seeds."
+21,hard,"The implementation of computational linguistic methodologies facilitates the quantitative evaluation of textual complexity, notwithstanding the inherent variability associated with genre-specific lexical distribution and syntactic construction patterns."
+22,hard,"Macroeconomic stabilization policies frequently engender distributional consequences that disproportionately affect vulnerable populations, thereby necessitating compensatory fiscal interventions and comprehensive social protection mechanisms."
+23,hard,"The epistemological foundations of scientific inquiry presuppose methodological naturalism, empirical verifiability, and the provisional acceptance of theoretical frameworks subject to continuous revision."
+24,hard,"Photosynthetic organisms exhibit remarkable biochemical adaptations, including photoprotective mechanisms that mitigate oxidative damage resulting from excessive irradiance and fluctuating environmental conditions."
+25,hard,"The juridical interpretation of constitutional provisions necessitates consideration of historical precedent, legislative intent, and evolving societal norms within a framework of institutional legitimacy."
+26,hard,"Neuroplasticity refers to the capacity of neural networks to reorganize synaptic connections in response to experiential stimuli, injury, or developmental processes throughout the lifespan."
+27,hard,"Thermodynamic equilibrium in isolated systems is characterized by maximal entropy, wherein macroscopic state variables remain invariant despite continuous microscopic molecular interactions and energy redistribution."
+28,hard,"The proliferation of algorithmic decision-making in administrative contexts raises substantive concerns regarding transparency, accountability, procedural fairness, and the potential for systemic bias."
+29,hard,"Socioeconomic stratification perpetuates intergenerational inequality through differential access to educational resources, healthcare infrastructure, and professional networks within contemporary capitalist societies."
+30,hard,"Quantum mechanical phenomena, including superposition and entanglement, fundamentally challenge classical intuitions regarding locality, determinism, and the ontological status of physical observables."
