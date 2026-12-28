@@ -1,4 +1,4 @@
-"""Flask application entry point for Text Readability Scorer."""
+"""Flask application entry point for ReadEase."""
 
 from flask import (
     Flask,
