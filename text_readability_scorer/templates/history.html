@@ -65,8 +65,13 @@
 {% else %}
 <div class="card border-0 shadow-sm text-center py-5">
     <i class="bi bi-clock-history display-4 text-muted"></i>
+    {% if db_unavailable %}
+    <h2 class="h5 mt-3">History unavailable</h2>
+    <p class="text-muted">Saved analyses cannot be loaded right now. You can still analyze new text.</p>
+    {% else %}
     <h2 class="h5 mt-3">No analyses yet</h2>
     <p class="text-muted">Analyze some text to begin your history.</p>
+    {% endif %}
     <a href="{{ url_for('index') }}" class="btn btn-primary mx-auto">Analyze Text</a>
 </div>
 {% endif %}

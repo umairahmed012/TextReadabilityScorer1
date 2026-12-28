@@ -30,7 +30,7 @@
         {% set ease = result.scores.flesch_reading_ease %}
         {% if ease is not none %}
         <div class="progress mt-4" role="progressbar" aria-label="Flesch Reading Ease">
-            <div class="progress-bar" style="width: {{ ease if ease >= 0 else 0 }}%">{{ ease|round(1) }}</div>
+            <div class="progress-bar" style="width: {{ [0, [ease, 100]|min]|max }}%">{{ ease|round(1) }}</div>
         </div>
         {% else %}
         <p class="text-muted mt-3 mb-0">Flesch Reading Ease: Insufficient text</p>
