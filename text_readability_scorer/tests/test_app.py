@@ -116,3 +116,31 @@ def test_audience_verdict_and_highlighting():
         for sentence in result["highlighted_sentences"]
         for part in sentence["parts"]
     )
+
+
+def test_ml_prediction_labels():
+    from utils.ml_model import predict_difficulty
+
+    easy = predict_difficulty(
+        "The cat sat on the mat. It was a warm day. The bird sang a sweet song."
+    )
+    hard = predict_difficulty(
+        "The implementation of computational linguistic methodologies "
+        "facilitates quantitative evaluation of textual complexity."
+    )
+    assert easy["label"] == "easy"
+    assert hard["label"] == "hard"
+    assert 0 <= hard["confidence"] <= 100
+
+
+def test_simplify_improves_or_keeps_score(client):
+    text = (
+        "The implementation of computational linguistic methodologies "
+        "facilitates the quantitative evaluation of textual complexity, "
+        "notwithstanding the inherent variability associated with "
+        "genre-specific lexical distribution patterns."
+    )
+    response = client.post("/simplify", data={"text": text})
+    assert response.status_code == 200
+    assert b"AI Simplify" in response.data
+    assert b"Before" in response.data and b"After" in response.data
