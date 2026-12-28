@@ -96,3 +96,23 @@ def test_syllable_count_falls_back_if_textstat_fails(monkeypatch):
 
     monkeypatch.setattr(text_processor.textstat, "syllable_count", failing_count)
     assert text_processor.count_syllables(["clear", "writing", "helps"]) >= 3
+
+
+def test_audience_verdict_and_highlighting():
+    from analyzer import analyze_text, audience_verdict
+
+    assert audience_verdict(95)["label"].startswith("School students")
+    assert audience_verdict(65)["label"] == "General public"
+    assert audience_verdict(20)["label"] == "Experts only"
+
+    result = analyze_text(
+        "The implementation of computational linguistic methodologies "
+        "facilitates quantitative evaluation of textual complexity."
+    )
+    assert result["audience"]["label"]
+    assert result["difficult_words"]
+    assert any(
+        part["difficult"]
+        for sentence in result["highlighted_sentences"]
+        for part in sentence["parts"]
+    )
