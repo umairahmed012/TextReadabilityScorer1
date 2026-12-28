@@ -28,7 +28,12 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "local-development-only")
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
 
-init_db()
+try:
+    init_db()
+except Exception:
+    # The app must still start and analyze text even if the history
+    # database is unavailable; history features degrade gracefully.
+    app.logger.exception("History database unavailable at startup")
 
 
 def build_result(analysis, record=None):
@@ -62,7 +67,19 @@ def analyze():
         return redirect(url_for("index"))
 
     analysis = analyze_text(text)
-    analysis_id = save_analysis(analysis)
+    try:
+        analysis_id = save_analysis(analysis)
+    except Exception:
+        # Showing the scores matters more than saving history: never
+        # fail the analysis because the database is unavailable. The
+        # results page simply has no saved id (and no PDF button).
+        app.logger.exception("Could not save analysis to history")
+        flash(
+            "Text analysis completed, but it could not be saved to history.",
+            "warning",
+        )
+        return render_template("results.html", result=build_result(analysis))
+
     session["latest_analysis_id"] = analysis_id
     flash("Text analysis completed successfully.", "success")
     return redirect(url_for("results", analysis_id=analysis_id))
@@ -71,7 +88,15 @@ def analyze():
 @app.route("/results/<int:analysis_id>")
 def results(analysis_id):
     """Display a complete analysis dashboard."""
-    record = get_analysis(analysis_id)
+    try:
+        record = get_analysis(analysis_id)
+    except Exception:
+        app.logger.exception("Could not load analysis from history")
+        flash(
+            "History is temporarily unavailable. Please try analyzing your text again.",
+            "warning",
+        )
+        return redirect(url_for("index"))
     if not record:
         flash("That analysis could not be found.", "danger")
         return redirect(url_for("history"))
@@ -84,14 +109,27 @@ def results(analysis_id):
 @app.route("/history")
 def history():
     """Display previously saved analyses."""
-    records = get_all_analyses()
+    try:
+        records = get_all_analyses()
+    except Exception:
+        app.logger.exception("Could not load analysis history")
+        flash(
+            "History is temporarily unavailable. You can still analyze new text.",
+            "warning",
+        )
+        return render_template("history.html", records=[], db_unavailable=True)
     return render_template("history.html", records=records)
 
 
 @app.route("/history/delete/<int:analysis_id>", methods=["POST"])
 def delete_history(analysis_id):
     """Delete one history record."""
-    delete_analysis(analysis_id)
+    try:
+        delete_analysis(analysis_id)
+    except Exception:
+        app.logger.exception("Could not delete analysis from history")
+        flash("That analysis could not be deleted right now.", "warning")
+        return redirect(url_for("history"))
     flash("Analysis deleted.", "success")
     return redirect(url_for("history"))
 
@@ -99,7 +137,12 @@ def delete_history(analysis_id):
 @app.route("/history/clear", methods=["POST"])
 def clear_history():
     """Clear all saved history."""
-    clear_all_analyses()
+    try:
+        clear_all_analyses()
+    except Exception:
+        app.logger.exception("Could not clear analysis history")
+        flash("History could not be cleared right now.", "warning")
+        return redirect(url_for("history"))
     flash("All analysis history was cleared.", "success")
     return redirect(url_for("history"))
 
@@ -113,7 +156,15 @@ def about():
 @app.route("/pdf/<int:analysis_id>")
 def download_pdf(analysis_id):
     """Download a PDF report for a saved analysis."""
-    record = get_analysis(analysis_id)
+    try:
+        record = get_analysis(analysis_id)
+    except Exception:
+        app.logger.exception("Could not load analysis for PDF export")
+        flash(
+            "History is temporarily unavailable, so the PDF could not be generated.",
+            "warning",
+        )
+        return redirect(url_for("index"))
     if not record:
         flash("That PDF report could not be found.", "danger")
         return redirect(url_for("history"))
