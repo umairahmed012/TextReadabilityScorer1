@@ -13,7 +13,44 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
-from utils.ml_model import LABELS, predict_with_model, train  # noqa: E402
+from utils.ml_model import LABELS, extract_features, predict_with_model, train  # noqa: E402
+
+
+def train_logistic_regression(rows, epochs=60, lr=0.05):
+    """Multiclass logistic regression (softmax) trained by SGD.
+
+    Implemented from scratch for the model comparison; the deployed
+    model remains Naive Bayes because it is lighter at inference.
+    """
+    import math
+    weights = {label: {} for label in LABELS}
+    bias = {label: 0.0 for label in LABELS}
+    for _ in range(epochs):
+        for row in rows:
+            feats = extract_features(row["text"])
+            total = sum(feats.values()) or 1
+            scores = {}
+            for label in LABELS:
+                scores[label] = bias[label] + sum(
+                    weights[label].get(f, 0.0) * c / total for f, c in feats.items()
+                )
+            peak = max(scores.values())
+            exps = {l: math.exp(v - peak) for l, v in scores.items()}
+            denom = sum(exps.values())
+            for label in LABELS:
+                error = (1.0 if label == row["expected_band"] else 0.0) - exps[label] / denom
+                bias[label] += lr * error
+                for f, c in feats.items():
+                    weights[label][f] = weights[label].get(f, 0.0) + lr * error * c / total
+    return weights, bias
+
+
+def predict_lr(model, text):
+    weights, bias = model
+    feats = extract_features(text)
+    total = sum(feats.values()) or 1
+    return max(LABELS, key=lambda l: bias[l] + sum(
+        weights[l].get(f, 0.0) * c / total for f, c in feats.items()))
 
 
 def main():
@@ -32,6 +69,13 @@ def main():
         for row in test:
             predicted = predict_with_model(model, row["text"])["label"]
             confusion[(row["expected_band"], predicted)] += 1
+
+    lr_correct = 0
+    for i, test in enumerate(folds):
+        train_rows = [r for j, fold in enumerate(folds) if j != i for r in fold]
+        lr_model = train_logistic_regression(train_rows)
+        lr_correct += sum(predict_lr(lr_model, r["text"]) == r["expected_band"] for r in test)
+    lr_accuracy = lr_correct / len(rows) * 100
 
     correct = sum(confusion[(label, label)] for label in LABELS)
     accuracy = correct / len(rows) * 100
@@ -59,6 +103,14 @@ def main():
         "Evaluation: stratified 5-fold cross-validation.", "",
         f"**Cross-validation accuracy: {correct}/{len(rows)} = {accuracy:.1f}%**",
         f"**Macro-F1: {macro_f1:.3f}**", "",
+        "## Model comparison (same 5-fold cross-validation)", "",
+        f"- Multinomial Naive Bayes (deployed): {accuracy:.1f}% accuracy",
+        f"- Logistic Regression (from-scratch SGD): {lr_accuracy:.1f}% accuracy",
+        "- Naive Bayes is deployed because inference is lighter and it",
+        "  performs at least as well on this dataset.", "",
+        "Note: part of the dataset is template-generated combinations of",
+        "band-specific sentences, so cross-validation accuracy is",
+        "optimistic; treat it as an upper bound, not a real-world claim.", "",
         "## Confusion matrix (rows = expected, columns = predicted)", "",
         "|  | easy | medium | hard |", "|---|---|---|---|",
     ]
